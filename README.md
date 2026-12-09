@@ -114,6 +114,29 @@ IMAGE=gitea/gitea:1.25 bash test/e2e.sh
 Needs Node 18 or newer and Docker. GitHub Actions runs the same script on Node
 18, 20 and 22 (`.github/workflows/ci.yml`).
 
+## Release
+
+GitHub Actions publishes the package to npm when you push a version tag. This
+does not need `npm login` on your computer.
+
+One time: add an npm token as the `NPM_TOKEN` secret. In npm, create an
+**Automation** token (or a granular token with read and write access to
+packages). Then open the repository, **Settings -> Secrets and variables ->
+Actions -> New repository secret**, name it `NPM_TOKEN` and paste the token.
+
+To release a version:
+
+```bash
+npm version patch                    # or minor / major
+npm version                          # shows the new version
+git push github main --follow-tags   # pushes the commit and the tag
+```
+
+`.github/workflows/publish.yml` runs on tags that start with `v`. It stops when
+the tag name and the `version` in `package.json` do not match. Then it runs
+`npm publish` with [provenance](https://docs.npmjs.com/generating-provenance-statements),
+so npm shows that the package comes from this repository.
+
 ## License
 
 MIT. See `LICENSE`.
