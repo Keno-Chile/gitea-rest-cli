@@ -10,16 +10,24 @@ requests, files and search from a terminal or a script.
 
 ## Install
 
+The package is on npm. It has no dependencies.
+
+```bash
+npm install -g gitea-rest-cli   # adds the gitea-rest-cli command to your PATH
+```
+
+Or run it without installing:
+
+```bash
+npx gitea-rest-cli version
+```
+
+From the sources:
+
 ```bash
 git clone https://github.com/Keno-Chile/gitea-rest-cli
 cd gitea-rest-cli
 npm link        # optional: adds the gitea-rest-cli command to your PATH
-```
-
-or with npm:
-
-```bash
-npx gitea-rest-cli version
 ```
 
 ## Configure
