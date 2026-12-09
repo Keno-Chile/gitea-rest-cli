@@ -1,5 +1,7 @@
 # gitea-rest-cli
 
+[![CI](https://github.com/Keno-Chile/gitea-rest-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Keno-Chile/gitea-rest-cli/actions/workflows/ci.yml)
+
 Small command-line tool for the Gitea REST API v1. No dependencies: it needs
 only Node.js 18 or newer.
 
@@ -95,6 +97,22 @@ Add `--json` to any command to print the raw API response.
   `--branch <name>` to write into an existing branch. Do not use both.
 - The tool stops with a clear message when `GITEA_URL` or `GITEA_TOKEN` is
   missing.
+
+## Tests
+
+`test/e2e.sh` starts a temporary Gitea in Docker, creates an admin user and a
+token, runs the CLI commands against it, and removes the container. No server
+and no token of your own is needed.
+
+```bash
+bash test/e2e.sh              # port 3000
+PORT=13000 bash test/e2e.sh   # another port
+KEEP=1 bash test/e2e.sh       # keep the container for debugging
+IMAGE=gitea/gitea:1.25 bash test/e2e.sh
+```
+
+Needs Node 18 or newer and Docker. GitHub Actions runs the same script on Node
+18, 20 and 22 (`.github/workflows/ci.yml`).
 
 ## License
 

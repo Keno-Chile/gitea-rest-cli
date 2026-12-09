@@ -13,7 +13,8 @@
   ],
   "scripts": {
     "gitea": "node gitea.mjs",
-    "check": "node gitea.mjs version && node gitea.mjs whoami"
+    "check": "node gitea.mjs version && node gitea.mjs whoami",
+    "test": "bash test/e2e.sh"
   },
   "keywords": [
     "gitea",
