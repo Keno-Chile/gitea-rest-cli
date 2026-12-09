@@ -23,6 +23,14 @@
     "issues",
     "pull-requests"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keno-Chile/gitea-rest-cli.git"
+  },
+  "homepage": "https://github.com/Keno-Chile/gitea-rest-cli#readme",
+  "bugs": {
+    "url": "https://github.com/Keno-Chile/gitea-rest-cli/issues"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=18"

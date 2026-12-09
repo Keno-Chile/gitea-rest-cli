@@ -9,12 +9,12 @@ requests, files and search from a terminal or a script.
 ## Install
 
 ```bash
-git clone <this-repository>
+git clone https://github.com/Keno-Chile/gitea-rest-cli
 cd gitea-rest-cli
-npm link        # optional: adds the "gitea" command to your PATH
+npm link        # optional: adds the gitea-rest-cli command to your PATH
 ```
 
-or, once published on npm:
+or with npm:
 
 ```bash
 npx gitea-rest-cli version
