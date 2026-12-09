@@ -119,10 +119,15 @@ Needs Node 18 or newer and Docker. GitHub Actions runs the same script on Node
 GitHub Actions publishes the package to npm when you push a version tag. This
 does not need `npm login` on your computer.
 
-One time: add an npm token as the `NPM_TOKEN` secret. In npm, create an
-**Automation** token (or a granular token with read and write access to
-packages). Then open the repository, **Settings -> Secrets and variables ->
-Actions -> New repository secret**, name it `NPM_TOKEN` and paste the token.
+One time: add an npm token as the `NPM_TOKEN` secret. npm only has granular
+tokens now. On npmjs.com open your profile picture -> **Access Tokens** ->
+**Generate New Token**, check **Bypass two-factor authentication**, set
+**Permissions** to **Read and write (publish and stage)** and **Select
+Packages** to **All Packages** (you cannot pick the package before it exists).
+Set a short expiration. Then open the repository, **Settings -> Secrets and
+variables -> Actions -> New repository secret**, name it `NPM_TOKEN` and paste
+the token. When the token expires, the release run stops with an error; create
+a new token and update the secret.
 
 To release a version:
 
