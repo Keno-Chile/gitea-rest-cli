@@ -16,9 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Node 24 ships npm 11, which is needed for trusted publishing (OIDC).
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Check that the tag matches the package version
@@ -31,7 +32,10 @@ jobs:
             exit 1
           fi
 
+      # npm uses OIDC first when a trusted publisher is set on npmjs.com.
+      # The token below is only the fallback for the first publish, because npm
+      # needs the package to exist before a trusted publisher can be added.
       - name: Publish
-        run: npm publish --provenance --access public
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
