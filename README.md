@@ -116,18 +116,32 @@ Needs Node 18 or newer and Docker. GitHub Actions runs the same script on Node
 
 ## Release
 
-GitHub Actions publishes the package to npm when you push a version tag. This
-does not need `npm login` on your computer.
+GitHub Actions publishes the package to npm when you push a version tag. It
+uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers):
+GitHub gives the run a short-lived identity, and npm trusts this repository and
+this workflow. There is no npm token and no secret to rotate, and you do not
+need `npm login` on your computer. npm adds provenance automatically, so npm
+shows that the package comes from this repository.
 
-One time: add an npm token as the `NPM_TOKEN` secret. npm only has granular
-tokens now. On npmjs.com open your profile picture -> **Access Tokens** ->
-**Generate New Token**, check **Bypass two-factor authentication**, set
-**Permissions** to **Read and write (publish and stage)** and **Select
-Packages** to **All Packages** (you cannot pick the package before it exists).
-Set a short expiration. Then open the repository, **Settings -> Secrets and
-variables -> Actions -> New repository secret**, name it `NPM_TOKEN` and paste
-the token. When the token expires, the release run stops with an error; create
-a new token and update the secret.
+One time, on npmjs.com open the package -> **Settings** -> **Trusted
+publishing** -> **Add trusted publisher** -> **GitHub Actions** and fill these
+fields:
+
+| Field | Value |
+| --- | --- |
+| Organization or user | `Keno-Chile` |
+| Repository | `gitea-rest-cli` |
+| Workflow filename | `publish.yml` |
+| Environment name | leave empty |
+| Allowed actions | check **npm publish** |
+
+npm does not check these fields when you save them. A wrong value only shows up
+at publish time, as the error `ENEEDAUTH` or `E404`, so copy them exactly. The
+first publish must run within 2 days after you save the publisher.
+
+After one release works, open **Settings** -> **Publishing access**, select
+**Require two-factor authentication and disallow tokens** and save. Trusted
+publishers still work; old tokens stop working.
 
 To release a version:
 
@@ -138,9 +152,9 @@ git push github main --follow-tags   # pushes the commit and the tag
 ```
 
 `.github/workflows/publish.yml` runs on tags that start with `v`. It stops when
-the tag name and the `version` in `package.json` do not match. Then it runs
-`npm publish` with [provenance](https://docs.npmjs.com/generating-provenance-statements),
-so npm shows that the package comes from this repository.
+the tag name and the `version` in `package.json` do not match, or when the npm
+version in the run is older than 11.5.1. Then it runs `npm publish --access
+public` with the OIDC identity of the run.
 
 ## Credits
 

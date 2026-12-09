@@ -12,15 +12,26 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      # Lets npm exchange this run's identity for a short-lived publish token.
       id-token: write
     steps:
       - uses: actions/checkout@v5
 
-      # Node 24 ships npm 11, which is needed for trusted publishing (OIDC).
+      # Node 24 ships npm 11. Do not set registry-url and do not set
+      # NODE_AUTH_TOKEN: a dummy or empty token stops npm from using OIDC.
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
+
+      - name: Check that npm can use trusted publishing
+        run: |
+          set -eu
+          version="$(npm --version)"
+          if ! printf '11.5.1\n%s\n' "$version" | sort -V -c 2>/dev/null; then
+            echo "npm $version is too old for trusted publishing. Use npm 11.5.1 or newer."
+            exit 1
+          fi
+          echo "npm $version can use trusted publishing."
 
       - name: Check that the tag matches the package version
         run: |
@@ -32,10 +43,8 @@ jobs:
             exit 1
           fi
 
-      # npm uses OIDC first when a trusted publisher is set on npmjs.com.
-      # The token below is only the fallback for the first publish, because npm
-      # needs the package to exist before a trusted publisher can be added.
+      # npm uses the OIDC identity of this run. The package must have a
+      # trusted publisher for Keno-Chile/gitea-rest-cli and publish.yml on
+      # npmjs.com. No long-lived token is used, so there is no secret to rotate.
       - name: Publish
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
