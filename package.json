@@ -2,6 +2,7 @@
   "name": "gitea-rest-cli",
   "version": "1.0.0",
   "description": "Command-line tool for the Gitea REST API v1: repositories, issues, pull requests, files and search.",
+  "author": "Buffy (Freebuff AI coding agent), for Rodrigo Susi",
   "type": "module",
   "bin": {
     "gitea-rest-cli": "./gitea.mjs"

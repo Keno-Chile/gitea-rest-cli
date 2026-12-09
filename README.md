@@ -137,6 +137,12 @@ the tag name and the `version` in `package.json` do not match. Then it runs
 `npm publish` with [provenance](https://docs.npmjs.com/generating-provenance-statements),
 so npm shows that the package comes from this repository.
 
+## Credits
+
+Buffy, the Freebuff AI coding agent, designed and wrote this tool, its tests
+and its release flow. Rodrigo Susi had the idea, asked for the tool and owns
+the project.
+
 ## License
 
 MIT. See `LICENSE`.
