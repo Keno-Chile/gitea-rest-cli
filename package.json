@@ -1,0 +1,30 @@
+{
+  "name": "gitea-rest-cli",
+  "version": "1.0.0",
+  "description": "Command-line tool for the Gitea REST API v1: repositories, issues, pull requests, files and search.",
+  "type": "module",
+  "bin": {
+    "gitea-rest-cli": "./gitea.mjs"
+  },
+  "files": [
+    "gitea.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "gitea": "node gitea.mjs",
+    "check": "node gitea.mjs version && node gitea.mjs whoami"
+  },
+  "keywords": [
+    "gitea",
+    "git",
+    "api",
+    "cli",
+    "issues",
+    "pull-requests"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
